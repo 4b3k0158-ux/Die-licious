@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>美味滅口 DIE-LICIOUS | 精緻糕點烘焙店</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600;700&family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* 深色模式：雇主須知標題靠左上對齊 */
+    body.dark-mode .brand-story-card {
+    align-items: start;
+    }
+
+    body.dark-mode .brand-story-card > div:first-child {
+    align-self: start;
+    text-align: left;
+    margin-top: 0;
+    }
+    /* --- 預設（淺色表層）：摩卡 / 栗子 / 多層次鮮奶油色票系統 --- */
+    :root {
+      --cream-highlight: #ffffff;
+      --cream-vanilla: #fdfaf6;
+      --cream-latte: #f4ece2;
+      --cream-hazelnut: #e6d6c3;
+      --chestnut-warm: #7a4e36;
+      --mocha-rich: #563524;
+      --espresso-dark: #2e1b12;
+      --text-dark: #2b1a12;
+      --text-muted: #6f584d;
+
+      --wave-layer-1: #e6d6c3;
+      --wave-layer-2: #ffffff;
+      --wave-layer-3: #fdfaf6;
+      --wave-layer-4: #f4ece2;
+      --hero-bg: radial-gradient(circle at 72% 38%, var(--chestnut-warm) 0%, var(--mocha-rich) 48%, var(--espresso-dark) 100%);
+      --showcase-bg: linear-gradient(180deg, var(--cream-latte) 0%, var(--cream-vanilla) 50%, var(--cream-latte) 100%);
+      --banner-overlay: linear-gradient(95deg, rgba(46, 27, 18, 0.94) 0%, rgba(92, 58, 40, 0.85) 55%, rgba(122, 78, 54, 0.72) 100%);
+      --header-bg: rgba(46, 27, 18, 0.94);
+      --accent-primary: #7a4e36;
+      --accent-secondary: #563524;
+
+      --font-serif: 'Cormorant Garamond', 'Noto Serif TC', serif;
+      --font-sans: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    /* --- 深色模式（暗網清道夫模式）：極深午夜藍黑背景 + 純白鮮奶油配色 --- */
+    body.dark-mode {
+      --cream-highlight: #ffffff;
+      --cream-vanilla: #f4f7f9;
+      --cream-latte: #0d1519;
+      --cream-hazelnut: #cbd6dc;
+      --chestnut-warm: #142026;
+      --mocha-rich: #0d1519;
+      --espresso-dark: #070c0f;
+      --text-dark: #18252c;
+      --text-muted: #4e626d;
+
+      --wave-layer-1: #cbd6dc;
+      --wave-layer-2: #ffffff;
+      --wave-layer-3: #f2f6f8;
+      --wave-layer-4: #e4ecf0;
+
+      --hero-bg: radial-gradient(circle at 72% 35%, #142026 0%, #0d1519 52%, #070c0f 100%);
+      --showcase-bg: linear-gradient(180deg, #142026 0%, #0d1519 50%, #070c0f 100%);
+      --banner-overlay: linear-gradient(95deg, rgba(7, 12, 15, 0.97) 0%, rgba(13, 21, 25, 0.93) 55%, rgba(20, 32, 38, 0.86) 100%);
+      --header-bg: rgba(7, 12, 15, 0.96);
+      --accent-primary: #142026;
+      --accent-secondary: #1e2c33;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream-latte);
+      color: var(--text-dark);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+      line-height: 1.65;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    body.dark-mode::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 9990;
+    }
+
+    /* --- 游標切換：淺色模式為甜點叉 / 暗網深色模式為純白利刃刀子 --- */
+    @media (hover: hover) {
+      body:not(.dark-mode),
+      body:not(.dark-mode) a,
+      body:not(.dark-mode) button,
+      body:not(.dark-mode) .flip-card,
+      body:not(.dark-mode) .pill-btn {
+        cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><g transform='rotate(-38 22 22)'><path d='M14.5 4 L14.5 16 Q14.5 21 20 22 L20 39 Q20 40.5 22 40.5 Q24 40.5 24 39 L24 22 Q29.5 21 29.5 16 L29.5 4 L27 4 L27 14.5 L23.2 14.5 L23.2 4 L20.8 4 L20.8 14.5 L17 14.5 L17 4 Z' fill='%23fdfaf6' stroke='%232b1a12' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'/></g></svg>") 6 6, auto;
+      }
+
+      body.dark-mode,
+      body.dark-mode a,
+      body.dark-mode button,
+      body.dark-mode .flip-card,
+      body.dark-mode .pill-btn {
+        cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 46 46'><g transform='rotate(-38 23 23)'><path d='M22 3 C26.5 9 27.5 18 26.5 25 L29 25 L29 27.5 L24.8 27.5 L24.8 40 Q24.8 42 22.8 42 Q20.8 42 20.8 40 L20.8 27.5 L17.5 27.5 L17.5 25 L20 25 L20 6 Q20 4 22 3 Z' fill='%23ffffff' stroke='%23070c0f' stroke-width='2.2' stroke-linejoin='round'/><path d='M22 6 L22 23' stroke='%239bb0bc' stroke-width='1.3' stroke-linecap='round'/></g></svg>") 6 6, auto;
+      }
+    }
+
+    #sugar-dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .parallax-item,
+    .wave-layer {
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    /* --- 頂部導覽列 --- */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      padding: 0.95rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      transition: background 0.35s ease;
+    }
+
+    .logo {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .logo:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+    }
+
+    .brand-logo-icon {
+      height: 46px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .brand-logo-wordmark {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+    }
+
+    .logo-status {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--cream-hazelnut);
+      letter-spacing: 1px;
+    }
+
+    body.dark-mode .logo-status {
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    nav {
+      display: flex;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .theme-btn,
+    .cart-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      padding: 7px 16px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      transition: all 0.25s ease;
+    }
+
+    .theme-btn:hover,
+    .cart-btn:hover {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #070c0f;
+      font-weight: 700;
+    }
+
+    @keyframes cartPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.16); box-shadow: 0 0 20px rgba(255, 255, 255, 0.65); }
+      70% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
+    .cart-btn.pop {
+      animation: cartPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      background: #ffffff;
+      border-color: #ffffff;
+      color: #070c0f;
+      font-weight: 700;
+    }
+
+    /* --- Toast 提示 --- */
+    .cart-toast {
+      position: fixed;
+      top: 78px;
+      right: 6%;
+      background: #070c0f;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-left: 5px solid #ffffff;
+      border-radius: 8px;
+      padding: 12px 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 250;
+      opacity: 0;
+      transform: translateY(-14px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .cart-toast.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .toast-badge {
+      background: #ffffff;
+      color: #070c0f;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .toast-text {
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    /* --- 1. 首頁主視覺展示 (Hero) --- */
+    .hero-wrapper {
+      position: relative;
+      background: var(--hero-bg);
+      color: #ffffff;
+      padding: 5.5rem 8% 16rem;
+      overflow: hidden;
+      transition: background 0.35s ease;
+    }
+
+    .cream-swirl-top-left {
+      position: absolute;
+      top: -60px;
+      left: -70px;
+      width: 420px;
+      height: 360px;
+      background: linear-gradient(145deg, var(--cream-highlight) 0%, var(--cream-latte) 60%, var(--cream-hazelnut) 100%);
+      border-radius: 38% 62% 68% 32% / 44% 38% 62% 56%;
+      box-shadow: 18px 25px 45px rgba(0, 0, 0, 0.45);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cream-swirl-top-right {
+      position: absolute;
+      top: -40px;
+      right: -90px;
+      width: 340px;
+      height: 280px;
+      background: linear-gradient(210deg, var(--cream-vanilla) 0%, var(--cream-hazelnut) 100%);
+      border-radius: 65% 35% 45% 55% / 40% 55% 45% 60%;
+      box-shadow: -15px 20px 40px rgba(0, 0, 0, 0.4);
+      opacity: 0.95;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 3;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .hero-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 1.25rem;
+      padding: 12px 26px;
+      background: linear-gradient(135deg, rgba(46, 27, 18, 0.94) 0%, rgba(30, 17, 11, 0.96) 100%);
+      border: 1.5px solid rgba(230, 214, 195, 0.55);
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    body.dark-mode .hero-brand-lockup {
+      background: linear-gradient(135deg, rgba(7, 12, 15, 0.96) 0%, rgba(16, 26, 32, 0.96) 100%);
+      border-color: rgba(255, 255, 255, 0.55);
+    }
+
+    .hero-logo-icon {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .hero-logo-wordmark {
+      height: 34px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--cream-hazelnut);
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    body.dark-mode .hero-eyebrow {
+      font-family: var(--font-mono);
+      color: #cbd6dc;
+    }
+
+    .hero-eyebrow::after {
+      content: '';
+      width: 45px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    /* 放大首頁主大標 */
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(3.1rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-desc {
+      font-size: 1.08rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 520px;
+      margin-bottom: 1.8rem;
+      font-weight: 400;
+    }
+
+    .hero-meta-strip {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.2rem;
+      padding: 13px 18px;
+      background: rgba(0, 0, 0, 0.28);
+      border-left: 3px solid #ffffff;
+      border-radius: 4px;
+      max-width: 520px;
+      font-size: 0.9rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-cream {
+      background: linear-gradient(135deg, var(--cream-highlight) 0%, var(--cream-latte) 100%);
+      color: var(--espresso-dark);
+      padding: 13px 30px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s;
+      border: none;
+      display: inline-block;
+    }
+
+    body.dark-mode .btn-cream {
+      background: #ffffff;
+      color: #070c0f;
+    }
+
+    .btn-cream:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #ffffff;
+      padding: 13px 30px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-frame {
+      width: 100%;
+      max-width: 430px;
+      height: 450px;
+      object-fit: cover;
+      border: 10px solid var(--cream-hazelnut);
+      box-shadow: 0 28px 55px rgba(0, 0, 0, 0.55);
+      border-radius: 4px;
+      position: relative;
+      z-index: 2;
+    }
+
+    body.dark-mode .hero-frame {
+      border-color: #ffffff;
+    }
+
+    .hero-ribbon-accent {
+      position: absolute;
+      bottom: -25px;
+      left: 5px;
+      width: 150px;
+      height: 130px;
+      background: linear-gradient(145deg, #ffffff 0%, var(--cream-latte) 55%, #d6c2ad 100%);
+      border-radius: 68% 32% 42% 58% / 58% 64% 36% 42%;
+      box-shadow: 12px 16px 30px rgba(0, 0, 0, 0.45);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* --- 四層立體波浪 --- */
+    .cream-wave-bottom {
+      position: absolute;
+      bottom: -25px;
+      left: -6%;
+      width: 112%;
+      line-height: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .cream-wave-bottom svg {
+      width: 100%;
+      height: 250px;
+      display: block;
+      overflow: visible;
+    }
+
+    .wave-fill-1 { fill: var(--wave-layer-1); transition: fill 0.35s ease; }
+    .wave-fill-2 { fill: var(--wave-layer-2); transition: fill 0.35s ease; }
+    .wave-fill-3 { fill: var(--wave-layer-3); transition: fill 0.35s ease; }
+    .wave-fill-4 { fill: var(--wave-layer-4); transition: fill 0.35s ease; }
+
+    .layer-shadow-deep { filter: drop-shadow(0px -14px 20px rgba(0, 0, 0, 0.45)); }
+    .layer-shadow-mid { filter: drop-shadow(0px -10px 15px rgba(7, 12, 15, 0.28)); }
+    .layer-shadow-soft { filter: drop-shadow(0px -7px 12px rgba(7, 12, 15, 0.2)); }
+
+    /* --- 1.5 首頁下方、甜點區上方的獨立「品牌理念」欄 --- */
+    .brand-story-band {
+      position: relative;
+      z-index: 6;
+      background: var(--cream-latte);
+      padding: 2.4rem 6% 1.2rem;
+      transition: background 0.35s ease;
+    }
+
+    body.dark-mode .brand-story-band {
+      background: #142026;
+    }
+
+    .brand-story-card {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: var(--cream-highlight);
+      border: 1.5px solid var(--cream-hazelnut);
+      border-left: 6px solid var(--accent-primary);
+      border-radius: 16px;
+      padding: 2.4rem 2.8rem;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.08);
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    body.dark-mode .brand-story-card {
+      background: rgba(7, 12, 15, 0.94);
+      border-color: rgba(255, 255, 255, 0.28);
+      border-left-color: #ffffff;
+    }
+
+    .brand-story-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(122, 78, 54, 0.12);
+      color: var(--accent-primary);
+      margin-bottom: 0.75rem;
+    }
+
+    body.dark-mode .brand-story-tag {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    /* 放大品牌理念大標 */
+    .brand-story-heading {
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.22;
+      letter-spacing: 0.5px;
+    }
+
+    body.dark-mode .brand-story-heading {
+      color: #ffffff;
+    }
+
+    .brand-story-copy {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text-dark);
+    }
+
+    body.dark-mode .brand-story-copy {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    /* --- 2. 產品檔案庫（Bootstrap 強化美編 + 放大甜點區大標 + 參考圖三文字樣式） --- */
+    .archive-section {
+      position: relative;
+      padding: 3rem 6% 6.5rem;
+      background: var(--showcase-bg);
+      z-index: 6;
+      transition: background 0.35s ease;
+    }
+
+    .section-header-center {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .section-eyebrow-dark {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      letter-spacing: 3px;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    body.dark-mode .section-eyebrow-dark {
+      color: #d6e4ec;
+    }
+
+    /* 大幅放大甜點專區大標，參考圖三清晰的中文標題風格 */
+    .section-title-main {
+      font-family: var(--font-sans);
+      font-size: clamp(2.4rem, 4.2vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--text-dark);
+      margin-bottom: 0.7rem;
+      line-height: 1.2;
+    }
+
+    body.dark-mode .section-title-main {
+      color: #ffffff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+    }
+
+    .flip-hint-banner {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 7px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      background: rgba(122, 78, 54, 0.12);
+      color: var(--accent-primary);
+      border: 1px solid rgba(122, 78, 54, 0.35);
+    }
+
+    body.dark-mode .flip-hint-banner {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* --- 總載體：多層工具箱禮盒（採用圖二實景圖 + Bootstrap 卡片質感） --- */
+    .toolbox-carrier-box {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto 3.2rem;
+      background: var(--cream-highlight);
+      border: 1.5px solid var(--cream-hazelnut);
+      border-radius: 18px;
+      padding: 2.2rem 2.4rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode .toolbox-carrier-box {
+      background: rgba(7, 12, 15, 0.94);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.68);
+    }
+
+    .toolbox-showcase-layout {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 2.2rem;
+      align-items: center;
+      margin-bottom: 1.9rem;
+      padding-bottom: 1.9rem;
+      border-bottom: 1px solid var(--cream-hazelnut);
+    }
+
+    body.dark-mode .toolbox-showcase-layout {
+      border-bottom-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .toolbox-photo-frame {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 310px;
+      border: 2px solid var(--cream-hazelnut);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+    }
+
+    body.dark-mode .toolbox-photo-frame {
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .toolbox-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .toolbox-photo-caption {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(7, 12, 15, 0.86);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .toolbox-title {
+      font-family: var(--font-sans);
+      font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.25rem;
+    }
+
+    body.dark-mode .toolbox-title {
+      color: #ffffff;
+    }
+
+    .toolbox-sub {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 1.1rem;
+    }
+
+    body.dark-mode .toolbox-sub {
+      color: #c7d6df;
+    }
+
+    .toolbox-layers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.35rem;
+    }
+
+    .toolbox-layer-card {
+      background: var(--cream-vanilla);
+      border: 1px solid var(--cream-hazelnut);
+      border-radius: 12px;
+      padding: 1.3rem;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .toolbox-layer-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-primary);
+    }
+
+    body.dark-mode .toolbox-layer-card {
+      background: rgba(20, 32, 38, 0.88);
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+
+    body.dark-mode .toolbox-layer-card:hover {
+      border-color: #ffffff;
+    }
+
+    .layer-tag {
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 0.35rem;
+      display: block;
+      letter-spacing: 0.5px;
+    }
+
+    body.dark-mode .layer-tag {
+      color: #b4d2e2;
+    }
+
+    .toolbox-layer-card h4 {
+      font-family: var(--font-sans);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    body.dark-mode .toolbox-layer-card h4 {
+      color: #ffffff;
+    }
+
+    .toolbox-layer-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 0;
+    }
+
+    body.dark-mode .toolbox-layer-card p {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .toolbox-add-btn {
+      background: linear-gradient(135deg, var(--chestnut-warm) 0%, var(--mocha-rich) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    body.dark-mode .toolbox-add-btn {
+      background: #ffffff;
+      color: #070c0f;
+    }
+
+    .toolbox-add-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    /* --- Bootstrap 風格分類篩選膠囊列 --- */
+    .pill-filter-bar {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto 3.2rem;
+      background: var(--cream-highlight);
+      border: 1.5px solid var(--cream-hazelnut);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    body.dark-mode .pill-filter-bar {
+      background: rgba(7, 12, 15, 0.92);
+      border-color: rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .pill-filter-bar .pill-btn { flex: 1 0 auto; text-align: center; white-space: nowrap; }
+    @media (max-width: 600px) { .pill-filter-bar .pill-btn { flex: 1 1 auto; padding: 9px 12px; } }
+
+    .pill-btn {
+      background: transparent;
+      border: none;
+      padding: 9px 20px;
+      font-size: 0.92rem;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      border-radius: 999px;
+      transition: all 0.22s ease;
+      font-weight: 600;
+    }
+
+    body.dark-mode .pill-btn {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .pill-btn.active,
+    .pill-btn:hover {
+      background: linear-gradient(135deg, var(--chestnut-warm) 0%, var(--mocha-rich) 100%);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(86, 53, 36, 0.25);
+    }
+
+    body.dark-mode .pill-btn.active,
+    body.dark-mode .pill-btn:hover {
+      background: #ffffff;
+      color: #070c0f;
+    }
+
+    /* --- 產品檔案庫卡片網格 --- */
+    .menu-grid {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 2.2rem;
+    }
+
+    .art-card {
+      background: var(--cream-highlight);
+      border: 1.5px solid var(--cream-hazelnut);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .art-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 20px 38px rgba(0, 0, 0, 0.14);
+    }
+
+    body.dark-mode .art-card:hover {
+      border-color: #ffffff;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.62);
+    }
+
+    /* 3D 翻蓋式雙面照片容器 */
+    .flip-photo-stage {
+      perspective: 1100px;
+      width: 100%;
+      height: 235px;
+      position: relative;
+    }
+
+    .flip-photo-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-photo-stage.is-flipped .flip-photo-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .flip-face img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .flip-photo-stage:hover .flip-face img {
+      transform: scale(1.04);
+    }
+
+    .flip-face-back {
+      transform: rotateY(180deg);
+    }
+
+    .face-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      letter-spacing: 0.5px;
+      border-radius: 6px;
+      z-index: 2;
+    }
+
+    .badge-dessert {
+      background: rgba(253, 250, 246, 0.95);
+      color: #462a1c;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+    }
+
+    .badge-cleaner {
+      background: #070c0f;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .flip-tap-indicator {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(7, 12, 15, 0.86);
+      color: #ffffff;
+      font-size: 0.76rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Bootstrap 風格化學果醬輪播控制列與互動口味選擇器 */
+    .carousel-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 8px 10px;
+      background: rgba(122, 78, 54, 0.08);
+      border: 1px solid rgba(122, 78, 54, 0.16);
+      border-radius: 8px;
+    }
+
+    body.dark-mode .carousel-controls {
+      background: rgba(20, 32, 38, 0.1);
+      border-color: rgba(20, 32, 38, 0.25);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .carousel-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(122, 78, 54, 0.3);
+      padding: 0;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      background: var(--accent-primary);
+      transform: scale(1.25);
+    }
+
+    .flavor-picker-wrap {
+      margin-bottom: 0.95rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(122, 78, 54, 0.06);
+      border: 1px solid rgba(122, 78, 54, 0.18);
+    }
+
+    body.dark-mode .flavor-picker-wrap {
+      background: rgba(20, 32, 38, 0.08);
+      border-color: rgba(20, 32, 38, 0.22);
+    }
+
+    .flavor-picker-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      margin-bottom: 6px;
+      letter-spacing: 0.4px;
+    }
+
+    .flavor-chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .flavor-chip-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--cream-hazelnut);
+      background: #ffffff;
+      color: var(--text-dark);
+      transition: all 0.2s ease;
+    }
+
+    .flavor-chip-btn.active,
+    .flavor-chip-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    body.dark-mode .flavor-chip-btn.active,
+    body.dark-mode .flavor-chip-btn:hover {
+      background: #070c0f;
+      border-color: #070c0f;
+      color: #ffffff;
+    }
+
+    .art-card-body {
+      padding: 1rem 4px 4px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .archive-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent-primary);
+      margin-bottom: 4px;
+    }
+
+    /* 參考圖三：清晰、有份量的中文品項標題與內文 */
+    .art-title {
+      font-family: var(--font-sans);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+      line-height: 1.35;
+      letter-spacing: 0.3px;
+    }
+
+    .art-sub-en {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent-secondary);
+      opacity: 0.88;
+      margin-bottom: 8px;
+    }
+
+    .art-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .evidence-note {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      background: rgba(122, 78, 54, 0.08);
+      border-left: 3px solid var(--accent-primary);
+      color: var(--text-dark);
+      padding: 8px 11px;
+      border-radius: 6px;
+      margin-bottom: 0.95rem;
+      line-height: 1.55;
+    }
+
+    body.dark-mode .evidence-note {
+      background: rgba(20, 32, 38, 0.1);
+      border-left-color: #070c0f;
+    }
+
+    .art-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--cream-hazelnut);
+      padding-top: 0.9rem;
+    }
+
+    .art-price {
+      font-family: var(--font-sans);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+    }
+
+    .art-add-btn {
+      background: rgba(122, 78, 54, 0.12);
+      border: 1px solid var(--cream-hazelnut);
+      color: var(--text-dark);
+      padding: 7px 15px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      transition: all 0.22s ease;
+    }
+
+    body.dark-mode .art-add-btn {
+      background: rgba(20, 32, 38, 0.08);
+      border-color: #142026;
+      color: #070c0f;
+    }
+
+    .art-add-btn:hover,
+    .art-add-btn.added {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+
+    body.dark-mode .art-add-btn:hover,
+    body.dark-mode .art-add-btn.added {
+      background: #070c0f;
+      border-color: #070c0f;
+      color: #ffffff;
+    }
+
+    /* --- 3. 品牌工藝專區 --- */
+    .philosophy-ip-section {
+      position: relative;
+      background: var(--banner-overlay),
+                  url('https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #ffffff;
+      padding: 14rem 8% 14.5rem;
+      overflow: hidden;
+    }
+
+    .cream-wave-top {
+      position: absolute;
+      top: -20px;
+      left: -6%;
+      width: 112%;
+      line-height: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .cream-wave-bottom-2 {
+      position: absolute;
+      bottom: -20px;
+      left: -6%;
+      width: 112%;
+      line-height: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .cream-wave-top svg, .cream-wave-bottom-2 svg {
+      width: 100%;
+      height: 190px;
+      display: block;
+      overflow: visible;
+    }
+
+    .philosophy-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .philosophy-card {
+      background: rgba(20, 12, 8, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: clamp(1.65rem, 5vw, 4.5rem);
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: clamp(1.8rem, 4vw, 4rem);
+      align-items: center;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, .18);
+    }
+
+    body.dark-mode .philosophy-card {
+      background: rgba(7, 12, 15, 0.92);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .philosophy-card .hero-eyebrow { justify-content: flex-start; flex-wrap: wrap; }
+    .philosophy-card h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(2rem, 3.4vw, 3.3rem);
+      font-weight: 700;
+      line-height: 1.35;
+      margin: 0;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .philosophy-copy {
+      border-left: 1px solid rgba(255, 255, 255, .25);
+      padding-left: clamp(1.5rem, 3vw, 3rem);
+    }
+
+    .philosophy-card p {
+      font-size: clamp(1rem, 1.25vw, 1.12rem);
+      line-height: 1.95;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 900px) {
+      .philosophy-card { grid-template-columns: minmax(0, 1fr); }
+      .philosophy-copy { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255, 255, 255, .25); padding-top: 1.4rem; }
+    }
+
+    /* --- 購物車側邊欄 --- */
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      z-index: 200;
+    }
+
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background: var(--cream-highlight);
+      border-left: 1px solid var(--cream-hazelnut);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.55);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.35s ease, background 0.35s ease;
+      z-index: 201;
+    }
+
+    .cart-sidebar.open {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--cream-hazelnut);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      font-family: var(--font-sans);
+      color: var(--text-dark);
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.4rem;
+      color: var(--text-muted);
+    }
+
+    .cart-items {
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--cream-hazelnut);
+      border-radius: 6px;
+    }
+
+    .cart-item.just-added {
+      background: rgba(13, 21, 25, 0.12);
+      box-shadow: inset 3px 0 0 #0d1519;
+    }
+
+    .cart-controls button {
+      background: rgba(122, 78, 54, 0.14);
+      border: 1px solid var(--cream-hazelnut);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      font-weight: bold;
+      color: var(--text-dark);
+    }
+
+    .cart-footer {
+      border-top: 2px solid var(--cream-hazelnut);
+      padding-top: 1rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--accent-primary);
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--chestnut-warm) 0%, var(--mocha-rich) 100%);
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      letter-spacing: 2px;
+      font-weight: 700;
+      border-radius: 8px;
+    }
+
+    body.dark-mode .checkout-btn {
+      background: linear-gradient(135deg, #142026 0%, #070c0f 100%);
+      color: #ffffff;
+    }
+
+    /* --- 頁尾（參考圖三聯絡與登錄資訊排版） --- */
+    footer {
+      background: #23333c;
+      color: #e8eff3;
+      padding: 4.2rem 6%;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    body:not(.dark-mode) footer {
+      background: var(--espresso-dark);
+      color: #f4ece2;
+    }
+
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .footer-logo-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 1.1rem;
+    }
+
+    .footer-logo-icon {
+      height: 54px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-logo-wordmark {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .footer-contact-box {
+      font-family: var(--font-sans);
+      line-height: 1.85;
+      font-size: 1.02rem;
+    }
+
+    .footer-contact-heading {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: #ffffff;
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.35);
+      margin: 1rem 0;
+    }
+
+    .footer-bottom-bar {
+      max-width: 1240px;
+      margin: 2.2rem auto 0;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: center;
+      font-size: 0.82rem;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .philosophy-container,
+      .toolbox-layers-grid,
+      .toolbox-showcase-layout,
+      .brand-story-card,
+      .footer-inner {
+        grid-template-columns: 1fr;
+      }
+      .hero-grid { text-align: center; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-meta-strip { margin: 0 auto 2rem; text-align: left; }
+      .hero-btns { justify-content: center; }
+      nav { display: none; }
+      .pill-filter-bar { border-radius: 18px; justify-content: center; }
+    }
+
+    /* --- 旗艦禮盒與果醬精品輪播 --- */
+    .toolbox-showcase-layout { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+    .toolbox-photo-frame { height: auto; aspect-ratio: 3 / 2; border: 0; border-radius: 18px; box-shadow: 0 18px 38px rgba(46,27,18,.18); }
+    .toolbox-photo-frame img { object-position: center; }
+    .toolbox-photo-caption { left: 14px; right: auto; bottom: 14px; max-width: calc(100% - 28px); border-radius: 999px; font-size: .72rem; background: rgba(35,22,14,.76); }
+    #jam-carousel-card { grid-column: 1 / -1; padding: clamp(16px, 2.4vw, 30px); border-radius: 24px; background: linear-gradient(130deg,#fffdf9,#fff 65%,#f8f0e7); overflow: hidden; --jam-ink:#563524; --jam-line:#e7d8c9; --jam-muted:#746057; --jam-panel:#faf5ef; --jam-accent:#8d3549; --jam-tint:#f6e8eb; }
+    #jam-carousel-card[data-jam="acid"] { --jam-accent:#8b650e; --jam-tint:#fbf2d7; }
+    #jam-carousel-card[data-jam="bleach"] { --jam-accent:#806044; --jam-tint:#f5ece0; }
+    #jam-carousel-card:hover { transform: none; }
+    body.dark-mode #jam-carousel-card { background: linear-gradient(130deg,#142026,#0d1519); color:#f2f6f8; border-color:#35464f; --jam-ink:#f3f6f8; --jam-line:#3b4b54; --jam-muted:#b6c7d0; --jam-panel:#19272e; --jam-tint:#26363e; }
+    body.dark-mode #jam-carousel-card[data-jam="blood"] { --jam-accent:#f4a8b5; }
+    body.dark-mode #jam-carousel-card[data-jam="acid"] { --jam-accent:#f0cd76; }
+    body.dark-mode #jam-carousel-card[data-jam="bleach"] { --jam-accent:#eee1d0; }
+    .jam-heading { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; color:var(--jam-ink); }
+    .jam-kicker { font-family:var(--font-mono); font-size:.69rem; letter-spacing:2px; color:var(--jam-muted); font-weight:600; margin-bottom:3px; }
+    .jam-heading h2 { font-family:var(--font-serif); font-size:clamp(1.5rem,2.5vw,2.1rem); font-weight:700; margin:0; }
+    .jam-counter { font-family:var(--font-mono); font-size:.82rem; letter-spacing:1px; white-space:nowrap; color:var(--jam-muted); }
+    .jam-counter strong { color:var(--jam-accent); font-size:1.25rem; }
+    .jam-layout { display:grid; grid-template-columns:minmax(0,.96fr) minmax(0,1fr); gap:clamp(18px,3vw,40px); align-items:center; }
+    .jam-visual { position:relative; min-width:0; }
+    #jam-carousel-card .flip-photo-stage { height:auto; aspect-ratio: 1.2 / 1; max-height:420px; min-height:240px; touch-action:pan-y; border-radius:17px; }
+    #jam-carousel-card .flip-face { border-radius:17px; background:#d8c9b8; }
+    #jam-carousel-card .flip-face img { object-position:center; }
+    #jam-carousel-card .face-badge { top:14px; left:14px; border-radius:999px; padding:6px 12px; font-size:.74rem; }
+    #jam-carousel-card .flip-tap-indicator { right:14px; bottom:14px; padding:7px 12px; }
+    .jam-arrow { position:absolute; top:50%; transform:translateY(-50%); z-index:3; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.75); background:rgba(255,253,249,.92); color:#382319; box-shadow:0 5px 20px #0002; transition:background .2s,box-shadow .2s; }
+    .jam-arrow:hover { background:#fff; box-shadow:0 5px 24px #0004; }
+    .jam-arrow svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+    .jam-arrow-prev { left:12px; } .jam-arrow-next { right:12px; }
+    .jam-progress { display:flex; align-items:center; justify-content:center; gap:7px; margin:14px 0 0; }
+    .jam-progress button { width:24px; height:28px; padding:0; border:0; background:transparent; display:grid; place-items:center; transition:width .24s; }
+    .jam-progress button::after { content:''; display:block; height:4px; width:100%; border-radius:8px; background:var(--jam-line); }
+    .jam-progress button.active { width:44px; }
+    .jam-progress button.active::after { background:var(--jam-accent); }
+    .jam-content { min-width:0; color:var(--jam-ink); }
+    .jam-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-bottom:20px; }
+    .jam-tab { position:relative; min-width:0; padding:11px 5px; border-radius:12px; border:1px solid var(--jam-line); background:transparent; color:var(--jam-muted); font-size:clamp(.70rem,1vw,.85rem); font-weight:600; display:flex; align-items:center; justify-content:center; gap:6px; line-height:1.35; transition:background .2s,border-color .2s; }
+    .jam-tab.active { background:var(--jam-tint); color:var(--jam-ink); border-color:var(--jam-accent); box-shadow:inset 0 -2px 0 var(--jam-accent); }
+    .jam-tab:hover { border-color:var(--jam-accent); }
+    .jam-swatch { display:block; flex:0 0 13px; width:13px; height:13px; border-radius:50%; border:1px solid #a58b7066; box-shadow:inset 0 1px 2px #ffffff80; }
+    .jam-tab[data-key="blood"] .jam-swatch { background:#a12e48; }
+    .jam-tab[data-key="acid"] .jam-swatch { background:#eab73b; }
+    .jam-tab[data-key="bleach"] .jam-swatch { background:#fff3da; }
+    #jam-carousel-card .archive-code { color:var(--jam-accent); margin-bottom:7px; }
+    #jam-carousel-card .art-title { color:var(--jam-ink); font-size:clamp(1.4rem,2.4vw,1.85rem); margin-bottom:9px; }
+    #jam-carousel-card .art-desc { color:var(--jam-muted); margin-bottom:14px; }
+    #jam-carousel-card .evidence-note { background:var(--jam-panel); color:var(--jam-muted); border-left-color:var(--jam-accent); font-size:.8rem; margin-bottom:16px; }
+    .jam-flavors { padding:0; margin-bottom:18px; }
+    .jam-flavor-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:9px; color:var(--jam-ink); font-size:.83rem; font-weight:700; }
+    .jam-flavor-heading small { font-weight:400; color:var(--jam-muted); font-size:.74rem; }
+    .jam-flavor-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    #jam-carousel-card .flavor-chip-btn { display:flex; align-items:center; text-align:left; justify-content:space-between; gap:6px; min-height:48px; border-radius:10px; border:1px solid var(--jam-line); background:transparent; color:var(--jam-ink); font-size:.84rem; padding:10px 12px; }
+    #jam-carousel-card .flavor-chip-btn.active { background:var(--jam-accent); border-color:var(--jam-line); color:#10171b; box-shadow:none; }
+    .jam-selection { margin-top:8px; font-size:.76rem; color:var(--jam-muted); }
+    #jam-carousel-card .art-footer { border-color:var(--jam-line); gap:10px; }
+    #jam-carousel-card .art-price { color:var(--jam-ink); white-space:nowrap; font-size:1.5rem; }
+    #jam-carousel-card .art-price small { display:block; font-size:.72rem; font-weight:400; color:var(--jam-muted); }
+    #jam-carousel-card .art-add-btn { border:0; background:#563524; color:white; padding:12px 18px; border-radius:10px; flex:0 1 auto; }
+    #jam-carousel-card .art-add-btn:hover,#jam-carousel-card .art-add-btn.added { background:#2e1b12; }
+    body.dark-mode #jam-carousel-card .art-add-btn { background:#f2f6f8; color:#142026; }
+    .jam-arrow:focus-visible,.jam-tab:focus-visible,.jam-progress button:focus-visible,#jam-carousel-card .flavor-chip-btn:focus-visible,#jam-carousel-card .flip-photo-stage:focus-visible { outline:2px solid var(--jam-accent); outline-offset:3px; }
+    .jam-enter { animation:jamEnter .32s cubic-bezier(.2,.7,.3,1) both; }
+    @keyframes jamEnter { from {opacity:.2;transform:translateX(var(--jam-direction,12px));} to {opacity:1;transform:translateX(0);} }
+    @media(max-width:900px) { .toolbox-showcase-layout {grid-template-columns:1fr;} }
+    @media(max-width:680px) { .jam-layout {grid-template-columns:1fr;gap:16px;} #jam-carousel-card .flip-photo-stage {min-height:0;aspect-ratio:1.3/1;} .jam-heading {margin-bottom:14px;} .jam-tabs {margin-bottom:14px;} .jam-tab {font-size:.75rem;} .jam-progress {margin-top:6px;} .jam-arrow {width:40px;height:40px;} }
+    @media(max-width:370px) { .jam-tab {gap:3px;font-size:.68rem;} .jam-swatch {flex-basis:10px;width:10px;height:10px;} #jam-carousel-card .art-add-btn {padding:10px;font-size:.8rem;} }
+    @media(prefers-reduced-motion:reduce) { .jam-enter {animation:none;} #jam-carousel-card .flip-photo-inner {transition:none;} }
+
+
+    /* 商品實拍照片：共用 pic 內原始檔，背面以不同取景呈現。 */
+    .toolbox-photo-frame { aspect-ratio: 1 / 1; }
+    .toolbox-photo-frame img { object-fit: contain; background: #282828; }
+    .art-card:not(#jam-carousel-card) .flip-face { background: #272727; }
+    .art-card:not(#jam-carousel-card) .flip-face img { object-fit: contain; transform: none; }
+    .art-card:not(#jam-carousel-card) .flip-face:has(.badge-cleaner) img { object-fit: cover; transform: scale(1.08); }
+    .art-card:not(#jam-carousel-card) .flip-photo-stage:hover .flip-face:has(.badge-cleaner) img { transform: scale(1.13); }
+    #jam-carousel-card[data-jam="blood"] { --jam-origin: 0% 57%; }
+    #jam-carousel-card[data-jam="acid"] { --jam-origin: 50% 57%; }
+    #jam-carousel-card[data-jam="bleach"] { --jam-origin: 100% 57%; }
+    #jam-carousel-card .flip-face { background: #292929; }
+    #jam-carousel-card .flip-face-front img,
+    #jam-carousel-card .flip-photo-stage:hover .flip-face-front img { object-fit: cover; transform: scale(1.82); transform-origin: var(--jam-origin); }
+    #jam-carousel-card .flip-face-back img,
+    #jam-carousel-card .flip-photo-stage:hover .flip-face-back img { object-fit: contain; transform: none; }
+
+  
+    /* 夜間甜點委託表單：與白天工藝區完全分離 */
+    .night-order-card { display:none; }
+    body.dark-mode #philosophy .philosophy-card { display:none; }
+    body.dark-mode #philosophy .night-order-card { display:block; }
+    .night-order-card { background:#090f13; border:1px solid #40515b; border-radius:22px; padding:clamp(20px,4vw,48px); color:#eef4f7; box-shadow:0 22px 55px #0006; }
+    .night-order-card h2 { font-size:clamp(2rem,4vw,3rem); font-weight:700; margin:12px 0; }
+    .order-kicker { font-family:var(--font-mono); letter-spacing:3px; color:#a8becb; font-size:.8rem; }
+    .order-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; margin:26px 0; }
+    .order-panel { border:1px solid #34454f; border-radius:12px; padding:22px; min-width:0; background:#111c22; }
+    .order-panel h3 { font-size:1.2rem; margin:8px 0 20px; }
+    .order-panel label { display:block; font-size:.9rem; margin:12px 0 6px; color:#dbe7ed; }
+    .order-panel input,.order-panel select,.order-panel textarea { width:100%; color:#fff; background:#080e12; border:1px solid #50616b; border-radius:6px; padding:11px; font:inherit; color-scheme:dark; }
+    .order-panel input:focus,.order-panel textarea:focus,.order-panel select:focus { outline:2px solid #afc6d4; outline-offset:2px; }
+    .order-panel textarea { min-height:90px; resize:vertical; }
+    .order-summary { white-space:pre-wrap; overflow-wrap:anywhere; color:#dce9ef; padding:15px; border:1px dashed #50616b; border-radius:8px; }
+    .order-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:20px; }
+    .order-actions button { padding:12px 24px; border-radius:6px; font-weight:700; }
+    .order-secondary { background:transparent; color:#fff; border:1px solid #81949e; }
+    #night-order-result { white-space:pre-wrap; overflow-wrap:anywhere; margin-top:16px; }
+    @media(max-width:700px){ .order-grid { grid-template-columns:1fr; } .order-panel {padding:16px;} }
+
+
+    /* 首頁大型品牌主視覺：取代蛋糕照片，雙模式共用 */
+    .hero-visual { align-items: center; min-width: 0; }
+    .hero-visual .hero-brand-lockup,
+    body.dark-mode .hero-visual .hero-brand-lockup {
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: center; gap: clamp(12px, 2vw, 30px);
+      width: 100%; max-width: 540px; min-height: 450px;
+      padding: 24px 12px; margin: 0;
+      background: transparent; border: 0; border-radius: 0; box-shadow: none;
+    }
+    .hero-visual .hero-logo-icon {
+      width: min(75%, 330px); height: auto; max-height: 330px;
+      object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0,0,0,.28));
+    }
+    .hero-visual .hero-logo-wordmark {
+      width: min(96%, 480px); height: auto; max-height: 150px;
+      object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(0,0,0,.25));
+    }
+    @media (max-width: 900px) {
+      .hero-visual .hero-brand-lockup, body.dark-mode .hero-visual .hero-brand-lockup { min-height: 0; padding: 12px; max-width: 380px; }
+      .hero-visual .hero-logo-icon { max-height: 230px; }
+      .hero-visual .hero-logo-wordmark { max-height: 110px; }
+    }
+
+
+    /* 首頁奶油白圓形品牌底圖：雙模式共用 */
+    .hero-visual .hero-brand-lockup,
+    body.dark-mode .hero-visual .hero-brand-lockup {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, 480px);
+      aspect-ratio: 1 / 1;
+      min-height: 0;
+      padding: 9%;
+      gap: 12px;
+    }
+    .hero-visual .hero-brand-lockup::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 24%, var(--cream-highlight), var(--cream-vanilla) 68%, var(--wave-layer-1));
+      box-shadow: 0 24px 50px rgba(0,0,0,.32);
+      pointer-events: none;
+    }
+    .hero-visual .hero-logo-icon {
+      width: 78%; max-height: none; height: auto;
+      filter: drop-shadow(0 5px 9px rgba(0,0,0,.12));
+    }
+    .hero-visual .hero-logo-wordmark {
+      width: 92%; height: auto; max-height: 100px;
+      filter: brightness(0) saturate(100%) invert(19%) sepia(20%) saturate(900%) hue-rotate(337deg);
+    }
+    @media (max-width: 900px) {
+      .hero-visual .hero-brand-lockup,
+      body.dark-mode .hero-visual .hero-brand-lockup { max-width: 380px; padding: 9%; }
+    }
+
+</style>
+<script>
+    // 相對路徑相容處理：優先使用使用者原有的 JPG/JPEG，其次嘗試其他副檔名。
+    document.addEventListener('error', function (event) {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement)) return;
+      const src = img.getAttribute('src') || '';
+      if (!/^pic\/food_/i.test(src)) return;
+      const base = src.replace(/\.(?:jpe?g|webp)$/i, '');
+      const normalized = base.replace(/_$/, '');
+      const stems = normalized.endsWith('sugarpen') ? [normalized + '_', normalized] : [base];
+      const candidates = [...new Set(stems.flatMap(stem => ['.jpg','.jpeg','.webp'].map(ext => stem + ext)))];
+      const tried = (img.dataset.triedFoodPaths || '').split('|').filter(Boolean);
+      tried.push(src);
+      const next = candidates.find(path => !tried.includes(path));
+      img.dataset.triedFoodPaths = tried.join('|');
+      if (next) img.src = next;
+    }, true);
+  </script>
+</head>
+<body>
+
+  <!-- 小糖粉粒子特效畫布 -->
+  <canvas id="sugar-dust-canvas"></canvas>
+
+  <!-- 加入購物車 Toast 回饋提示 -->
+  <div class="cart-toast" id="cart-toast" role="status" aria-live="polite">
+    <span class="toast-badge" id="toast-badge">已加入</span>
+    <div class="toast-text" id="cart-toast-text">已將品項加入清單</div>
+  </div>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <a href="#" class="logo" aria-label="美味滅口 DIE-LICIOUS 首頁">
+      <img src="pic/IMG_logo.png" alt="美味滅口 標誌" class="brand-logo-icon js-logo-icon">
+      <img src="pic/IMG_logo_Name.png" alt="美味滅口 字標" class="brand-logo-wordmark js-logo-wordmark">
+      <span class="logo-status" id="mode-status-badge">PATISSERIE</span>
+    </a>
+    <nav>
+      <a href="#hero">首頁</a>
+      <a href="#brand-story">品牌理念</a>
+      <a href="#archive" id="nav-zone-link">甜點專區</a>
+      <a href="#philosophy">品牌工藝</a>
+    </nav>
+    <div class="header-actions">
+      <button class="theme-btn" id="theme-toggle-btn" onclick="toggleDarkMode()">暗網模擬</button>
+      <button class="cart-btn" id="cart-btn" onclick="toggleCart()">
+        購物清單 (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. 首頁主視覺展示 (Hero) -->
+  <div class="hero-wrapper" id="hero">
+    <div class="cream-swirl-top-left parallax-item" data-speed-y="0.16" data-speed-x="-0.06"></div>
+    <div class="cream-swirl-top-right parallax-item" data-speed-y="0.24" data-speed-x="0.08"></div>
+
+    <div class="hero-grid">
+      <div class="parallax-item" data-speed-y="0.08" data-speed-x="0">
+        <div class="hero-eyebrow" id="hero-eyebrow">dessert specialty store</div>
+        <h2 class="hero-title" id="hero-title">一口滅跡，美味無罪<br>致命的不是危險，是美味</h2>
+        <p class="hero-desc" id="hero-desc">以法式水果塔為靈感，將鮮紅草莓、翠綠奇異果與深邃藍莓精準排列，佐以絲滑奶油餡與金黃酥香塔皮，層層堆疊出令人無法抗拒的酸甜誘惑，每一口皆精準命中味蕾，讓美味成為唯一無法抹去的痕跡。</p>
+
+        <div class="hero-meta-strip" id="hero-meta-strip">
+          <div><strong>每日限量供應：</strong>開賣時間下午13:00 · 多層工具箱禮盒限量預定中</div>
+        </div>
+
+        <div class="hero-btns">
+          <a href="#archive" class="btn-cream" id="hero-cta-primary">探索全部產品</a>
+          <a href="#brand-story" class="btn-outline" id="hero-cta-secondary">品牌理念</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-brand-lockup parallax-item" data-speed-y="-0.05" data-speed-x="0">
+          <img src="pic/IMG_logo.png" alt="美味滅口 標誌" class="hero-logo-icon js-logo-icon">
+          <img src="pic/IMG_logo_Name.png" alt="美味滅口 字標" class="hero-logo-wordmark js-logo-wordmark">
+        </div>
+      </div>
+    </div>
+
+    <!-- 四層立體奶油波浪 -->
+    <div class="cream-wave-bottom">
+      <svg viewBox="0 0 1440 280" preserveAspectRatio="none">
+        <path class="wave-layer wave-fill-1 layer-shadow-deep" data-speed-y="0.06" data-speed-x="-0.05" d="M-80,145 C220,30 440,220 740,115 C1040,10 1260,190 1520,95 L1520,320 L-80,320 Z"></path>
+        <path class="wave-layer wave-fill-2 layer-shadow-mid" data-speed-y="-0.02" data-speed-x="0.06" d="M-80,175 C290,245 510,65 830,155 C1110,230 1290,105 1520,140 L1520,320 L-80,320 Z"></path>
+        <path class="wave-layer wave-fill-3 layer-shadow-soft" data-speed-y="-0.08" data-speed-x="-0.04" d="M-80,205 C340,130 620,255 960,175 C1180,125 1330,195 1520,170 L1520,320 L-80,320 Z"></path>
+        <path class="wave-fill-4" d="M-80,235 C420,265 780,195 1140,230 C1300,245 1380,220 1520,225 L1520,320 L-80,320 Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 1.5 首頁下方、甜點區上方的獨立「品牌理念」欄 -->
+  <section class="brand-story-band" id="brand-story">
+    <div class="brand-story-card">
+      <div>
+        <span class="brand-story-tag">BRAND CONCEPT // 品牌理念</span>
+        <h2 class="brand-story-heading">打破甜美既定印象<br>讓滅口成為美味儀式</h2>
+      </div>
+      <p class="brand-story-copy">
+        市面上的甜點品牌多以可愛、溫馨、療癒為主要形象，因此我們希望打破消費者對甜點的既定印象，將看似危險、冰冷的犯罪現場與清潔用品轉化為令人意想不到的美味甜點。透過視覺上的反差與趣味包裝，讓甜點不只是食物，更是一種具有娛樂性、話題性與故事性的消費體驗。
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. 產品檔案庫（甜點區大標放大 + Bootstrap 互動選擇 + 參考圖三文字樣式） -->
+  <section class="archive-section" id="archive">
+    <div class="section-header-center">
+      <div class="section-eyebrow-dark" id="archive-eyebrow">Dessert Section · 甜點專區</div>
+      <h2 class="section-title-main" id="archive-title">多層工具箱禮盒與甜點單品名錄</h2>
+      <div class="flip-hint-banner" id="flip-hint-banner">
+        💡 點擊任一張單品照片即可翻開正反面，可自由切換甜點分類與個別挑選果醬口味
+      </div>
+    </div>
+
+    <!-- 總載體：多層工具箱禮盒結構總覽 -->
+    <div class="toolbox-carrier-box">
+      <div class="toolbox-showcase-layout">
+        <div class="toolbox-photo-frame">
+          <img src="pic/food_box.jpg" id="toolbox-main-img" alt="美味滅口 DIE-LICIOUS 多層工具箱禮盒三層配置">
+          <div class="toolbox-photo-caption">三層式工具箱禮盒 圖示僅供參考</div>
+        </div>
+
+        <div>
+          <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-3">
+            <div>
+              <span class="badge rounded-pill text-bg-dark px-3 py-2 mb-2">MASTER CARRIER // 總載體旗艦套組</span>
+              <h3 class="toolbox-title">多層工具箱禮盒（全三層完整配置）</h3>
+            </div>
+            <button class="toolbox-add-btn" data-btn-id="99" onclick="addToCart(99)">
+              + 禮盒收藏 NT$ 88,888
+            </button>
+          </div>
+          <p class="toolbox-sub">
+            以硬挺多層工具箱為總載體，掀開上蓋即見證物袋裝軟糖與清潔噴霧鮮奶油；拉開中層抽屜於黑色 EVA 防撞泡棉中取出易碎證物烘焙；底層配備三款化學果醬與操作道具，完整體驗從現場到滅口的反差樂趣。
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge rounded-pill text-bg-light border px-3 py-2 text-dark">✓ 上蓋證物袋＋噴霧罐</span>
+            <span class="badge rounded-pill text-bg-light border px-3 py-2 text-dark">✓ 中層黑色 EVA 防撞泡棉</span>
+            <span class="badge rounded-pill text-bg-light border px-3 py-2 text-dark">✓ 附黑色丁腈手套＋手術刀抹醬刀</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbox-layers-grid">
+        <div class="toolbox-layer-card">
+          <span class="layer-tag">LAYER 01 // 工具與武器層</span>
+          <h4>上蓋開啟 · 證物袋與噴霧罐</h4>
+          <p>打開上蓋第一眼即見<strong>「槍械形軟糖」</strong>與<strong>「清潔噴霧鮮奶油」</strong>，雙重視覺衝擊瞬間拉滿。</p>
+        </div>
+        <div class="toolbox-layer-card">
+          <span class="layer-tag">LAYER 02 // 烘焙與證物層</span>
+          <h4>中層抽屜 · 黑色 EVA 防撞泡棉</h4>
+          <p>拉開中層抽屜，精密固定於黑色防撞泡棉裡的<strong>「標靶水果塔」</strong>、<strong>「樟腦丸馬卡龍」</strong>與<strong>「現場粉筆白巧克力棒」</strong>，宛如易碎危險證物。</p>
+        </div>
+        <div class="toolbox-layer-card">
+          <span class="layer-tag">LAYER 03 // 毀屍滅跡溶劑層</span>
+          <h4>底層暗格 · 化學果醬與操作組</h4>
+          <p>將三款<strong>「化學果醬」</strong>整合於同一輪播卡片並支援個別選口味，搭配附贈的<strong>「黑色丁腈手套、手術刀造型抹醬刀」</strong>，戴上手套親自進行「調味與滅口」。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 依甜點品類篩選，獨立於禮盒結構 -->
+    <div class="pill-filter-bar" role="group" aria-label="甜點分類">
+      <button type="button" class="pill-btn active" aria-pressed="true" onclick="filterMenu('all', this)">全部甜點</button>
+      <button type="button" class="pill-btn" aria-pressed="false" onclick="filterMenu('candy', this)">糖果與巧克力</button>
+      <button type="button" class="pill-btn" aria-pressed="false" onclick="filterMenu('pastry', this)">法式烘焙</button>
+      <button type="button" class="pill-btn" aria-pressed="false" onclick="filterMenu('cream', this)">鮮奶油</button>
+      <button type="button" class="pill-btn" aria-pressed="false" onclick="filterMenu('jam', this)">果醬與抹醬</button>
+    </div>
+
+    <!-- 翻蓋式商品卡片網格 -->
+    <div class="menu-grid" id="menu-container"></div>
+  </section>
+
+  <!-- 3. 品牌工藝專區 -->
+  <section class="philosophy-ip-section" id="philosophy">
+    <div class="cream-wave-top">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path class="wave-fill-4" d="M-80,-30 L1520,-30 L1520,75 C1180,180 880,30 560,120 C290,195 130,90 -80,135 Z"></path>
+        <path class="wave-layer wave-fill-3 layer-shadow-soft" data-speed-y="0.05" data-speed-x="0.06" d="M-80,-30 L1520,-30 L1520,50 C1120,140 820,10 490,90 C240,150 100,60 -80,95 Z"></path>
+        <path class="wave-layer wave-fill-1 layer-shadow-mid" data-speed-y="0.1" data-speed-x="-0.06" d="M-80,-30 L1520,-30 L1520,25 C1060,98 760,-7 420,58 C190,103 80,33 -80,58 Z"></path>
+      </svg>
+    </div>
+
+    <div class="philosophy-container parallax-item" data-speed-y="-0.04" data-speed-x="0">
+      <div class="philosophy-card">
+        <div class="philosophy-heading">
+          <div class="hero-eyebrow" id="philo-eyebrow">BRAND PHILOSOPHY</div>
+          <h2 id="philo-title">甜蜜表象之下，極致純淨的工藝</h2>
+        </div>
+        <div class="philosophy-copy">
+          <p id="philo-p1">「美味滅口 Die-licious」相信真正的職人精神，在於對細節毫無妥協的掌控。透過法式烘焙與果泥打造反差驚喜將甜點皆化身為最優雅的「現場調味與滅口」儀式。</p>
+          <p id="philo-p2">從高糖口徑軟糖到手術刀抹醬刀，每一份甜點配方與特種清潔模組皆經過精密設計，確保在任何情境下都能完美收尾。</p>
+          <div style="margin-top: 1.5rem;">
+            <a href="#archive" class="btn-cream">返回甜品專區</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="night-order-card">
+        <div class="order-kicker">TARGET ORDER // DESSERT COMMISSION</div>
+        <h2>目標訂單</h2>
+        <p>建立您的夜間甜點委託。目標為欲訂購的甜點品項，雇主為訂購人。</p>
+        <form id="night-order-form">
+          <div class="order-grid">
+            <div class="order-panel">
+              <div class="order-kicker">FILE 01 / TARGET</div>
+              <h3>目標資訊</h3>
+              <label>甜點品項（必填）<input type="text" name="product" required placeholder="請輸入甜點名稱"></label>
+              <label>目標特徵（必填）<input type="text" name="features" required placeholder="請描述甜點造型、顏色或尺寸"></label>
+              <label>任務期限<input type="date" name="date"></label>
+              <label>口味／甜點需求<textarea name="notes" placeholder="口味、過敏原需求或禮盒搭配"></textarea></label>
+              <label>目前購物籃</label><div class="order-summary" id="night-order-cart">尚未加入商品</div>
+            </div>
+            <div class="order-panel">
+              <div class="order-kicker">FILE 02 / CLIENT</div>
+              <h3>雇主資訊｜訂購人</h3>
+              <label>雇主姓名或稱呼（必填）<input name="customer" autocomplete="name" required placeholder="請輸入訂購人稱呼"></label>
+              <label>聯絡電話（必填）<input type="tel" name="phone" autocomplete="tel" required></label>
+              <label>電子郵件<input type="email" name="email" autocomplete="email"></label>
+              <label>取貨方式<select name="delivery" required><option>門市自取</option><option>配送（另行確認）</option></select></label>
+              <label>訂單備註<textarea name="remarks" placeholder="聯絡時段、包裝需求等"></textarea></label>
+            </div>
+          </div>
+          <label><input type="checkbox" required> 我已閱讀下單須知，確認本單僅為甜點訂購。</label>
+          <div class="order-actions"><button class="btn-cream" type="submit">產生委託訂單</button><button type="reset" class="order-secondary">清除表單</button></div>
+          <p style="margin-top:12px;color:#a8becb;font-size:.85rem">本表單僅在此瀏覽器產生虛擬訂單，尚未串接商家後台，更不會自動傳送資料。</p>
+          <div id="night-order-result" role="status"></div>
+          <button type="button" id="night-order-download" class="order-secondary" style="padding:10px 16px;border-radius:6px" hidden> 雇主訂單留存 TXT</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="cream-wave-bottom-2">
+      <svg viewBox="0 0 1440 220" preserveAspectRatio="none">
+        <path class="wave-layer wave-fill-1 layer-shadow-deep" data-speed-y="0.08" data-speed-x="-0.06" d="M-80,120 C340,25 660,190 1020,90 C1240,30 1360,100 1520,70 L1520,250 L-80,250 Z"></path>
+        <path class="wave-layer wave-fill-2 layer-shadow-mid" data-speed-y="-0.04" data-speed-x="0.06" d="M-80,150 C390,200 720,60 1080,140 C1280,180 1380,120 1520,130 L1520,250 L-80,250 Z"></path>
+        <path class="wave-fill-4" d="M-80,180 C450,140 810,210 1180,170 C1320,155 1390,180 1520,175 L1520,250 L-80,250 Z"></path>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 購物車側邊欄 -->
+  <div class="cart-overlay" id="cart-overlay" onclick="toggleCart()"></div>
+  <div class="cart-sidebar" id="cart-sidebar">
+    <div class="cart-header">
+      <h3 id="cart-sidebar-title">您的甜點購物清單</h3>
+      <button class="close-cart" onclick="toggleCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">目前還沒有挑選品項喔！</p>
+    </div>
+    <div class="cart-footer">
+      <div class="total-row">
+        <span>總計金額</span>
+        <span id="cart-total">NT$ 0</span>
+      </div>
+      <button class="checkout-btn" id="checkout-btn" onclick="checkout()">確認送出訂單</button>
+    </div>
+  </div>
+
+  <!-- 頁尾（整合圖三聯絡資訊與登錄字號排版） -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo-lockup">
+          <img src="pic/IMG_logo.png" alt="美味滅口 標誌" class="footer-logo-icon js-logo-icon">
+          <img src="pic/IMG_logo_Name.png" alt="美味滅口 字標" class="footer-logo-wordmark js-logo-wordmark">
+        </div>
+        <p class="mb-2">📍 地址：No. 1, Nantai St., Yongkang Dist., Tainan City 710301, Taiwan (R.O.C.)</p>
+        <p class="mb-0">🕒 營業時間：日間烘焙 11:30 - 20:00 ｜ 休息時間 22:00 - 04:00</p>
+      </div>
+
+      <div class="footer-contact-box">
+        <div class="footer-contact-heading">聯絡資訊</div>
+        <div>信箱：el.olor.mao@gmail.com</div>
+        <div>統編：93545549</div>
+        <hr class="footer-divider">
+        <div>產品責任險字號：<br>1503字第15PD00265號</div>
+        <div class="mt-2">食品登錄字號：<br>D-202260968-00000-5</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      © 2026 美味滅口 DIE-LICIOUS ARCHIVE. 此網站為虛擬網站勿當真.
+    </div>
+  </footer>
+
+  <script>
+    const toolboxMasterItem = {
+      id: 99,
+      dessertName: "多層工具箱禮盒",
+      cleanerName: "特種清道夫三層工具箱（含手套＋手術刀抹刀）",
+      price: 88888
+    };
+
+    /* 化學果醬三款輪播資料（合併同一層，可個別選口味） */
+    const jamCarouselSlides = [
+      {
+        key: "blood",
+        code: "SPREAD-01 // BERRY [深紅]",
+        subEn: "血漬抹除劑（草莓／覆盆子果醬）",
+        dessertName: "血漬抹醬（草莓／覆盆子果醬）",
+        cleanerName: "血漬抹除劑｜偽裝用假血／現場血跡模擬",
+        dessertDesc: "濃稠深紅色澤果醬，搭配黑色丁腈手套與手術刀造型抹醬刀，戲劇張力十足。",
+        cleanerDesc: "瓶身印著「偽裝用假血／現場血跡模擬」，深紅色系果醬打造逼真視覺反差。",
+        evidenceNote: "瓶身警語：「偽裝用假血／現場血跡模擬」｜附黑色丁腈手套、手術刀抹醬刀。",
+        cleanerNote: "造型檔案｜STEP 01・深紅莓果抹醬。",
+        cleanerCode: "FILE-01 // RED",
+        dessertImg: "pic/food_jam.jpeg",
+        cleanerImg: "pic/food_jam.jpeg",
+        price: 450,
+        flavors: [
+          "草莓果醬",
+          "覆盆子果醬"
+        ]
+      },
+      {
+        key: "acid",
+        code: "SPREAD-02 // CITRUS [螢光黃]",
+        subEn: "強酸腐蝕液（檸檬／百香果凝乳醬）",
+        dessertName: "酸甜抹醬（檸檬／百香果凝乳醬）",
+        cleanerName: "強酸腐蝕液｜腐蝕性警告（化骨專用）",
+        dessertDesc: "搶眼螢光黃色凝乳醬，酸爽夠勁，適合搭配手術刀抹醬刀親自進行「調味與滅口」。",
+        cleanerDesc: "瓶身印有「腐蝕性警告（酸度爆表）」，螢光黃色系帶來高張力味覺衝擊。",
+        evidenceNote: "瓶身警語：「腐蝕性警告（酸度爆表）」｜附黑色丁腈手套、手術刀抹醬刀。",
+        cleanerNote: "造型檔案｜STEP 02・亮黃柑橘凝乳醬。",
+        cleanerCode: "FILE-02 // YELLOW",
+        dessertImg: "pic/food_jam.jpeg",
+        cleanerImg: "pic/food_jam.jpeg",
+        price: 450,
+        flavors: [
+          "檸檬凝乳醬",
+          "百香果凝乳醬"
+        ]
+      },
+      {
+        key: "bleach",
+        code: "SPREAD-03 // CREAM [純白]",
+        subEn: "漂白還原劑（煉乳／白巧克力抹醬）",
+        dessertName: "白色系抹醬（煉乳／白巧克力抹醬）",
+        cleanerName: "漂白還原劑｜一抹即淨，徹底漂白罪行",
+        dessertDesc: "純白色滑順抹醬，奶香溫潤，讓你在戴上手套操作時輕鬆完成「還原收尾」。",
+        cleanerDesc: "瓶身印有「一抹即淨，徹底漂白罪行」，純白色系為濃厚風味畫下句點。",
+        evidenceNote: "瓶身警語：「一抹即淨，徹底漂白罪行」｜附黑色丁腈手套、手術刀抹醬刀。",
+        cleanerNote: "造型檔案｜STEP 03・純白奶香抹醬。",
+        cleanerCode: "FILE-03 // WHITE",
+        dessertImg: "pic/food_jam.jpeg",
+        cleanerImg: "pic/food_jam.jpeg",
+        price: 450,
+        flavors: [
+          "煉乳抹醬",
+          "白巧克力抹醬"
+        ]
+      }
+    ];
+
+    const singleArchiveItems = [
+      {
+        id: 1,
+        code: "CANDY-01 // GUMMY",
+        category: "candy",
+        subEn: "GUN × Gummy candy",
+        dessertName: "槍械形軟糖(證物袋裝）",
+        dessertDesc: "造型俏皮的證物袋裝軟糖，以透明包裝呈現獨特的反差設計。",
+        evidenceNote: "糖果與巧克力｜造型軟糖，趣味十足。",
+        cleanerNote: "彈匣組｜證物袋包裝・高糖口徑仿真軟糖。",
+        cleanerCode: "EVIDENCE-01 // GUMMY",
+        cleanerSubEn: "Firearm Magazine",
+        dessertImg: "pic/food_baer.jpeg",
+        cleanerName: "偽裝軟糖(附帶9mm口徑彈匣組)",
+        cleanerDesc: "9mm槍型口徑彈匣組",
+        cleanerImg: "pic/food_baer.jpeg",
+        price: 1200
+      },
+      {
+        id: 2,
+        code: "CREAM-01 // SPRAY",
+        category: "cream",
+        subEn: "Cream × Criminal",
+        dessertName: "清潔噴霧鮮奶油",
+        dessertDesc: "清潔噴霧罐造型的綿密鮮奶油，適合搭配水果塔、鬆餅等甜點。",
+        evidenceNote: "鮮奶油｜綿密輕盈，適合甜點搭配。",
+        cleanerNote: "清潔噴霧｜奶油罐外觀・可清潔血跡。",
+        cleanerCode: "EVIDENCE-02 // SPRAY",
+        cleanerSubEn: "Cleaning Spray",
+        dessertImg: "pic/food_cream.jpeg",
+        cleanerName: "清潔噴霧罐（消除異味）",
+        cleanerDesc: "高壓迅速清潔噴濺物，且自帶除臭效果。",
+        cleanerImg: "pic/food_cream.jpeg",
+        price: 2800
+      },
+      {
+        id: 3,
+        code: "PASTRY-01 // FRUIT-TART",
+        category: "pastry",
+        subEn: "Tart × Tartget",
+        dessertName: "標靶水果塔",
+        dessertDesc: "以標靶為造型靈感的法式水果塔，結合水果與塔皮的層次口感。",
+        evidenceNote: "法式烘焙｜水果風味 × 塔皮層次。",
+        cleanerNote: "目標訂單｜暗號:法式水果塔。",
+        cleanerCode: "EVIDENCE-03 // TART",
+        cleanerSubEn: "Target",
+        dessertImg: "pic/food_FruitTart.jpg",
+        cleanerName: "標靶水果塔（易碎危險證物）",
+        cleanerDesc: "以標靶造型呈現法式水果塔的反差趣味。",
+        cleanerImg: "pic/food_FruitTart.jpg",
+        price: 2999
+      },
+      {
+        id: 4,
+        code: "PASTRY-02 // MACARON",
+        category: "pastry",
+        subEn: "Macaron × Mothball",
+        dessertName: "樟腦丸馬卡龍",
+        dessertDesc: "樟腦丸造型靈感的法式馬卡龍，將精緻小巧的外觀與經典甜點結合。",
+        evidenceNote: "法式烘焙｜細緻外殼 × 夾心口感。",
+        cleanerNote: "樟腦丸｜僅馬卡龍外觀・不可食用。",
+        cleanerCode: "EVIDENCE-04 // MACARON",
+        cleanerSubEn: "Mothballs",
+        dessertImg: "pic/food_Macron.jpg",
+        cleanerName: "馬卡龍型樟腦丸（易碎小心保存）",
+        cleanerDesc: "以法式馬卡龍為型的樟腦丸，常置於居家環境。",
+        cleanerImg: "pic/food_Macron.jpg",
+        price: 2200
+      },
+      {
+        id: 5,
+        code: "CANDY-02 // WHITE-CHOCOLATE",
+        category: "candy",
+        subEn: "Chalk × Chocolate",
+        dessertName: "仿真粉筆 × 白巧克力棒",
+        dessertDesc: "以白巧克力棒化身現場粉筆，小巧造型融合奶香與趣味。",
+        evidenceNote: "糖果與巧克力｜白巧克力的柔和奶香。",
+        cleanerNote: "偽裝證物｜白巧克力外觀・進行現場作業。",
+        cleanerCode: "EVIDENCE-05 // CHALK",
+        cleanerSubEn: "Crime Scene Outline Marker",
+        dessertImg: "pic/food_sugarpen_.jpg",
+        cleanerName: "犯罪紀錄粉筆",
+        cleanerDesc: "可造成警方混淆製造不在場證明。",
+        cleanerImg: "pic/food_sugarpen_.jpg",
+        price: 1400
+      }
+    ];
+
+    let cart = [];
+    let currentCategory = 'all';
+    let currentJamSlide = 0;
+    let selectedJamFlavor = jamCarouselSlides[0].flavors[0];
+    const jamFlavorMemory = jamCarouselSlides.map(s => s.flavors[0]);
+    /* 動態介面文案：白天 day 與深色 night 可獨立修改。 */
+    const MODE_UI_COPY = {
+  "day": {
+    "jamKicker": "THE SPREAD COLLECTION / 果醬與抹醬",
+    "jamTitle": "仿化學果醬",
+    "groups": [
+      "莓果紅",
+      "柑橘黃",
+      "奶香白"
+    ],
+    "jamLabel": "化學果醬輪播",
+    "closeup": "單款特寫",
+    "back": "三款果醬完整合照",
+    "groupLabel": "果醬系列",
+    "flavorTitle": "選擇口味",
+    "flavorHint": "SELECT FLAVOR · 單選",
+    "flavorGroup": "選擇本系列口味",
+    "selected": "已選口味：",
+    "priceLabel": "單款售價",
+    "addJam": "+ 加入所選口味",
+    "addSingle": "+ 加入購物籃",
+    "cartEmpty": "目前還沒有挑選品項喔！",
+    "jamCartName": "化學果醬",
+    "added": "✓ 已加入清單"
+  },
+  "night": {
+    "jamKicker": "CLEANUP FILES / 化學果醬檔案",
+    "jamTitle": "化學藥劑(果醬罐)",
+    "groups": [
+      "STEP 01 · 深紅",
+      "STEP 02 · 亮黃",
+      "STEP 03 · 純白"
+    ],
+    "jamLabel": "化學果醬檔案輪播",
+    "closeup": "檔案特寫",
+    "back": "三款造型果醬合照",
+    "groupLabel": "夜間果醬檔案",
+    "flavorTitle": "選擇檔案口味",
+    "flavorHint": "SELECT FILE · 單選",
+    "flavorGroup": "選擇本檔案口味",
+    "selected": "已選口味：",
+    "priceLabel": "單件金額",
+    "addJam": "+ 加入調度清單",
+    "addSingle": "+ 加入調度清單",
+    "cartEmpty": "目前尚未選取夜間檔案。",
+    "jamCartName": "化學果醬檔案",
+    "added": "✓ 已加入調度清單"
+  }
+};
+    function modeUI() { return MODE_UI_COPY[isDarkMode() ? 'night' : 'day']; }
+    let lastAddedKey = null;
+    let toastTimer = null;
+
+    function isDarkMode() {
+      return document.body.classList.contains('dark-mode');
+    }
+
+    function updateBrandLogos() {
+      document.querySelectorAll('.js-logo-icon').forEach(img => {
+        img.src = 'pic/IMG_logo.png';
+      });
+      document.querySelectorAll('.js-logo-wordmark').forEach(img => {
+        img.src = 'pic/IMG_logo_Name.png';
+      });
+    }
+
+    /* ===== 雙模式獨立文案：白天請直接改上方 HTML；深色請改 NIGHT_STATIC_COPY ===== */
+    const NIGHT_STATIC_COPY = {
+  "#theme-toggle-btn": "白天模式",
+  "#mode-status-badge": "CLEANER",
+  "#nav-zone-link": "清理專區",
+  "nav a[href=\"#brand-story\"]": "清潔指南",
+  "nav a[href=\"#philosophy\"]": "目標訂單",
+  "#hero-eyebrow": "ENCRYPTED CLEANUP ARCHIVE",
+  "#hero-title": "Die-licious Company<br>& Cleaning Services",
+  "#hero-desc": "歡迎進入此網站。當您點進此網頁的第一刻就已鎖定地址，請勿無故造成清理員困擾以防打擾您。<br>( 免責聲明:此模式為暗網模擬並非真實暗網請安心遊玩 )",
+  "#hero-meta-strip": "<div><strong>[歡迎蒞臨]</strong> 那麼請客人們安心享用此網站服務並遵守規則</div>",
+  "#hero-cta-primary": "探索清潔用品",
+  "#hero-cta-secondary": "下單須知",
+  ".brand-story-tag": "Order Information // 下單須知",
+  ".brand-story-heading": "請下訂單前<br>確認雇主須知",
+  ".brand-story-copy": "親愛的雇主，當您踏入本事務所的那一刻，一場精心策劃的甜蜜行動即將展開。為確保本次委託順利執行，請務必確認以下事項。<br><br><strong>01｜委託確認</strong><br>送出訂單前，請確認品項、口味、喜好及收件資訊，避免任務執行過程中出現不必要的意外。<br><br><strong>02｜冷藏期限</strong><br>所有甜點皆有最佳賞味期限，請依照商品標示妥善保存，並於指定期限內享用完畢。<br><br><strong>03｜服務遵旨</strong><br>若您有對於本站服務不滿之處請另附一筆資金，勿責難本店員工否則將會親自拜訪您，請於委託前確認。<br><br><strong>04｜匿名身分</strong><br>本站所有服務皆為匿名性行為，並不會透露雇主您的身分，請安心享用。<br><br><strong>05｜最終協議</strong><br>本事務所唯一無法控制的風險，就是您可能在第一次委託後，對我們的甜點產生依賴。<br><br><strong>我們不只處理犯罪現場，<br>也處理您對甜點的渴望。</strong><br><br>DIE-LICIOUS — CONFIDENTIAL AGREEMENT<br>美味滅口・共同維護協議",
+  "#archive-eyebrow": "CLEANUP SECTION · 清理專區",
+  "#archive-title": "清道夫套組與清理用品",
+  "#flip-hint-banner": "照片查閱：正面為清潔用品造型，點擊照片可翻開查看甜點品項。",
+  ".toolbox-photo-caption": "清道夫工具箱套組 圖示僅供參考",
+  ".toolbox-showcase-layout .badge.text-bg-dark": "MASTER CARRIER // 清道夫旗艦套組",
+  ".toolbox-title": "特種清道夫工具箱（完整套組）",
+  ".toolbox-sub": "清道夫主題的三層式工具箱，集合證物袋造型軟糖、噴霧罐造型鮮奶油、法式烘焙與三款果醬，打造完整的反差式甜點體驗。",
+  ".toolbox-showcase-layout .badge.text-bg-light:nth-child(1)": "✓ 證物袋與噴霧罐造型",
+  ".toolbox-showcase-layout .badge.text-bg-light:nth-child(2)": "✓ 烘焙證物展示層",
+  ".toolbox-showcase-layout .badge.text-bg-light:nth-child(3)": "✓ 果醬與造型餐具",
+  ".toolbox-layer-card:nth-child(1) .layer-tag": "LAYER 01 // 夜間造型工具",
+  ".toolbox-layer-card:nth-child(1) h4": "上蓋開啟 · 證物袋與噴霧罐",
+  ".toolbox-layer-card:nth-child(1) p": "以證物袋裝軟糖與清潔噴霧造型鮮奶油，呈現夜間檔案的視覺反差。",
+  ".toolbox-layer-card:nth-child(2) .layer-tag": "LAYER 02 // 烘焙證物",
+  ".toolbox-layer-card:nth-child(2) h4": "中層抽屜 · 烘焙證物展示",
+  ".toolbox-layer-card:nth-child(2) p": "收錄標靶水果塔、樟腦丸造型馬卡龍與現場粉筆造型白巧克力棒。",
+  ".toolbox-layer-card:nth-child(3) .layer-tag": "LAYER 03 // 化學果醬檔案",
+  ".toolbox-layer-card:nth-child(3) h4": "底層暗格 · 三款造型果醬",
+  ".toolbox-layer-card:nth-child(3) p": "深紅、亮黃與純白三款果醬，以虛構化學標籤呈現，實際為甜點抹醬。",
+  ".pill-filter-bar .pill-btn:nth-child(1)": "全部檔案",
+  ".pill-filter-bar .pill-btn:nth-child(2)": "偽裝混淆",
+  ".pill-filter-bar .pill-btn:nth-child(3)": "裝飾性物",
+  ".pill-filter-bar .pill-btn:nth-child(4)": "除淨噴霧",
+  ".pill-filter-bar .pill-btn:nth-child(5)": "化學試劑",
+  "#philo-eyebrow": "CLEANER PHILOSOPHY",
+  "#philo-title": "暗夜清道夫準則：零痕跡美學",
+  "#philo-p1": "夜間頻道將法式甜點轉化為虛構的清道夫主題檔案，以冷冽視覺與甜蜜風味呈現截然不同的品牌面貌。",
+  "#philo-p2": "每款造型皆源自甜點創意與包裝設計，從糖果、烘焙到果醬，呈現精緻而富有故事性的夜間收藏。",
+  ".philosophy-copy .btn-cream": "檢視夜間檔案名錄",
+  "#cart-sidebar-title": "物資調度清單",
+  "#checkout-btn": "確認送出清單",
+  ".footer-contact-heading": "聯絡資訊"
+};
+    // 只在頁面初次載入時讀取白天的最新 HTML，保留換行、粗體與原始文案。
+    const dayStaticCopy = Object.fromEntries(Object.keys(NIGHT_STATIC_COPY).map(selector => {
+      const node = document.querySelector(selector);
+      return [selector, node ? node.innerHTML : null];
+    }));
+    const toolboxButtonDayText = document.querySelector('[data-btn-id="99"]').textContent.trim();
+    const toolboxButtonNightText = '+ 收藏清道夫套組 NT$ 88,888';
+    const dayFilterAria = document.querySelector('.pill-filter-bar').getAttribute('aria-label');
+
+    function applyThemeCopy(dark) {
+      const copy = dark ? NIGHT_STATIC_COPY : dayStaticCopy;
+      Object.entries(copy).forEach(([selector, value]) => {
+        const node = document.querySelector(selector);
+        if (node && value !== null) node.innerHTML = value;
+      });
+      document.querySelector('.pill-filter-bar').setAttribute('aria-label', dark ? '清潔用品分類' : dayFilterAria);
+      document.getElementById('theme-toggle-btn').setAttribute('aria-pressed', String(dark));
+      const boxButton = document.querySelector('[data-btn-id="99"]');
+      boxButton.classList.remove('added');
+      boxButton.textContent = dark ? toolboxButtonNightText : toolboxButtonDayText;
+    }
+
+    function toggleDarkMode() {
+      const dark = document.body.classList.toggle('dark-mode');
+      applyThemeCopy(dark);
+      updateBrandLogos();
+      // 清除上一模式的暫時提示，避免舊名稱與舊按鈕文字殘留。
+      clearTimeout(toastTimer);
+      document.getElementById('cart-toast').classList.remove('show');
+      renderMenu(currentCategory);
+      updateCartUI();
+    }
+
+    function changeJamSlide(indexOrDelta, isDelta = false) {
+      const total = jamCarouselSlides.length;
+      const old = currentJamSlide;
+      const next = ((isDelta ? old + indexOrDelta : indexOrDelta) % total + total) % total;
+      if (next === old) return;
+      currentJamSlide = next;
+      selectedJamFlavor = jamFlavorMemory[next];
+      const card = document.getElementById('jam-carousel-card');
+      if (!card) return;
+      const focusKey = card.contains(document.activeElement) ? document.activeElement.dataset.jamFocus : null;
+      card.outerHTML = renderJamCarouselCard();
+      const updated = document.getElementById('jam-carousel-card');
+      updated.style.setProperty('--jam-direction', (isDelta ? indexOrDelta : next - old) < 0 ? '-18px' : '18px');
+      updated.querySelector('.jam-layout').classList.add('jam-enter');
+      if (focusKey) {
+        const newFocus = updated.querySelector(`[data-jam-focus="${focusKey}"]`);
+        if (newFocus) newFocus.focus({preventScroll:true});
+      }
+    }
+
+    function selectJamFlavor(flavor) {
+      if (!jamCarouselSlides[currentJamSlide].flavors.includes(flavor)) return;
+      selectedJamFlavor = flavor;
+      jamFlavorMemory[currentJamSlide] = flavor;
+      const card = document.getElementById('jam-carousel-card');
+      if (!card) return;
+      card.querySelectorAll('.flavor-chip-btn').forEach(btn => {
+        const active = btn.dataset.flavor === flavor;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      card.querySelector('.jam-selection').textContent = `${modeUI().selected}${flavor}`;
+    }
+
+    let jamTouchStart = null;
+    function jamTouchEnd(e) {
+      if (!jamTouchStart || !e.changedTouches.length) return;
+      const touch = e.changedTouches[0];
+      const dx = touch.clientX - jamTouchStart.x;
+      const dy = touch.clientY - jamTouchStart.y;
+      jamTouchStart = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (e.cancelable) e.preventDefault();
+        changeJamSlide(dx < 0 ? 1 : -1, true);
+      }
+    }
+    function jamKeydown(e) {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault(); changeJamSlide(e.key === 'ArrowLeft' ? -1 : 1, true);
+      }
+    }
+
+    function renderJamCarouselCard() {
+      const dark = isDarkMode();
+      const slide = jamCarouselSlides[currentJamSlide];
+      const ui = modeUI();
+      const frontImg = dark ? slide.cleanerImg : slide.dessertImg;
+      const backImg = dark ? slide.dessertImg : slide.cleanerImg;
+      const frontBadge = `${ui.groups[currentJamSlide]} · ${ui.closeup}`;
+      const backBadge = ui.back;
+      const frontBadgeClass = dark ? 'badge-cleaner' : 'badge-dessert';
+      const backBadgeClass = dark ? 'badge-dessert' : 'badge-cleaner';
+      const displayTitle = dark ? slide.cleanerName : slide.dessertName;
+      const displayDesc = dark ? slide.cleanerDesc : slide.dessertDesc;
+      const tabs = jamCarouselSlides.map((item,i) => `
+        <button type="button" class="jam-tab ${i===currentJamSlide?'active':''}" data-key="${item.key}" data-jam-focus="tab-${i}" aria-pressed="${i===currentJamSlide}" onclick="changeJamSlide(${i})"><span class="jam-swatch" aria-hidden="true"></span>${ui.groups[i]}</button>`).join('');
+      const dots = jamCarouselSlides.map((item,i) => `
+        <button type="button" class="${i===currentJamSlide?'active':''}" data-jam-focus="dot-${i}" aria-label="第 ${i+1} 款：${ui.groups[i]}" aria-current="${i===currentJamSlide?'true':'false'}" onclick="changeJamSlide(${i})"></button>`).join('');
+      const chips = slide.flavors.map((flavor,i) => `
+        <button type="button" class="flavor-chip-btn ${flavor===selectedJamFlavor?'active':''}" data-flavor="${flavor}" data-jam-focus="flavor-${i}" aria-pressed="${flavor===selectedJamFlavor}" onclick="selectJamFlavor('${flavor}')"><span>${flavor}</span></button>`).join('');
+      return `
+        <section class="art-card" id="jam-carousel-card" data-jam="${slide.key}" aria-label="${ui.jamLabel}" onkeydown="jamKeydown(event)">
+          <div class="jam-heading">
+            <div><div class="jam-kicker">${ui.jamKicker}</div><h2>${ui.jamTitle}</h2></div>
+            <div class="jam-counter" aria-live="polite"><strong>0${currentJamSlide+1}</strong> / 0${jamCarouselSlides.length}</div>
+          </div>
+          <div class="jam-layout">
+            <div class="jam-media">
+              <div class="jam-visual">
+                <div class="flip-photo-stage" tabindex="0" role="button" aria-label="翻開照片正反面" data-jam-focus="photo" onclick="this.classList.toggle('is-flipped')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('is-flipped')}" ontouchstart="jamTouchStart={x:event.touches[0].clientX,y:event.touches[0].clientY}" ontouchend="jamTouchEnd(event)" ontouchcancel="jamTouchStart=null">
+                  <div class="flip-photo-inner">
+                    <div class="flip-face flip-face-front"><span class="face-badge ${frontBadgeClass}">${frontBadge}</span><img src="${frontImg}" alt="${displayTitle}"><span class="flip-tap-indicator">↻ 翻開背面</span></div>
+                    <div class="flip-face flip-face-back"><span class="face-badge ${backBadgeClass}">${backBadge}</span><img src="${backImg}" alt="${ui.back}"><span class="flip-tap-indicator">↺ 翻回正面</span></div>
+                  </div>
+                </div>
+                <button type="button" class="jam-arrow jam-arrow-prev" data-jam-focus="prev" aria-label="上一款果醬" onclick="changeJamSlide(-1,true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+                <button type="button" class="jam-arrow jam-arrow-next" data-jam-focus="next" aria-label="下一款果醬" onclick="changeJamSlide(1,true)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+              </div>
+              <div class="jam-progress" aria-label="輪播頁面">${dots}</div>
+            </div>
+            <div class="jam-content">
+              <div class="jam-tabs" role="group" aria-label="${ui.groupLabel}">${tabs}</div>
+              <div class="archive-code">${dark ? slide.cleanerCode : slide.code}</div>
+              <h3 class="art-title">${displayTitle}</h3>
+              <p class="art-desc">${displayDesc}</p>
+              <div class="evidence-note">${dark ? slide.cleanerNote : slide.evidenceNote}</div>
+              <div class="jam-flavors">
+                <div class="jam-flavor-heading"><span>${ui.flavorTitle}</span><small>${ui.flavorHint}</small></div>
+                <div class="jam-flavor-options" role="group" aria-label="${ui.flavorGroup}">${chips}</div>
+                <div class="jam-selection" aria-live="polite">${ui.selected}${selectedJamFlavor}</div>
+              </div>
+              <div class="art-footer"><span class="art-price"><small>${ui.priceLabel}</small>NT$ ${slide.price}</span><button type="button" class="art-add-btn" data-btn-key="jam-carousel" data-jam-focus="add" onclick="addJamToCart()">${ui.addJam}</button></div>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderMenu(category = 'all') {
+      currentCategory = category;
+      const container = document.getElementById('menu-container');
+      const dark = isDarkMode();
+
+      const filteredSingles = category === 'jam'
+        ? []
+        : (category === 'all' ? singleArchiveItems : singleArchiveItems.filter(item => item.category === category));
+
+      const singlesHtml = filteredSingles.map(item => {
+        const frontImg = dark ? item.cleanerImg : item.dessertImg;
+        const backImg = dark ? item.dessertImg : item.cleanerImg;
+        const frontBadge = dark ? '清潔用品照' : '精緻甜點照';
+        const backBadge = dark ? '精緻甜點照' : '清潔用品照';
+        const frontBadgeClass = dark ? 'badge-cleaner' : 'badge-dessert';
+        const backBadgeClass = dark ? 'badge-dessert' : 'badge-cleaner';
+        const displayTitle = dark ? item.cleanerName : item.dessertName;
+        const displayDesc = dark ? item.cleanerDesc : item.dessertDesc;
+
+        return `
+          <div class="art-card">
+            <div class="flip-photo-stage" onclick="this.classList.toggle('is-flipped')" title="點擊翻開照片正反面">
+              <div class="flip-photo-inner">
+                <div class="flip-face flip-face-front">
+                  <span class="face-badge ${frontBadgeClass}">${frontBadge}</span>
+                  <img src="${frontImg}" alt="${displayTitle}">
+                  <span class="flip-tap-indicator">↻ 點擊翻開背面</span>
+                </div>
+                <div class="flip-face flip-face-back">
+                  <span class="face-badge ${backBadgeClass}">${backBadge}</span>
+                  <img src="${backImg}" alt="背面照片">
+                  <span class="flip-tap-indicator">↺ 點擊翻回正面</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="art-card-body">
+              <div>
+                <div class="archive-code">${dark ? item.cleanerCode : item.code}</div>
+                <h3 class="art-title">${displayTitle}</h3>
+                <div class="art-sub-en">${dark ? item.cleanerSubEn : item.subEn}</div>
+                <p class="art-desc">${displayDesc}</p>
+                <div class="evidence-note">${dark ? item.cleanerNote : item.evidenceNote}</div>
+              </div>
+              <div class="art-footer">
+                <span class="art-price">NT$ ${item.price}</span>
+                <button class="art-add-btn" data-btn-key="item-${item.id}" onclick="addToCart(${item.id})">${modeUI().addSingle}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const jamHtml = (category === 'all' || category === 'jam') ? renderJamCarouselCard() : '';
+      container.innerHTML = singlesHtml + jamHtml;
+    }
+
+    function filterMenu(category, btn) {
+      document.querySelectorAll('.pill-btn').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', String(b === btn)); });
+      renderMenu(category);
+    }
+
+    function showAddFeedback(labelText, qtyInCart, btnSelector, originalBtnText) {
+      const toast = document.getElementById('cart-toast');
+      const toastText = document.getElementById('cart-toast-text');
+
+      toastText.innerHTML = `已加入 <strong>${labelText}</strong>（目前共 ${qtyInCart} 份）`;
+      toast.classList.add('show');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+
+      const cartBtn = document.getElementById('cart-btn');
+      cartBtn.classList.remove('pop');
+      void cartBtn.offsetWidth;
+      cartBtn.classList.add('pop');
+      setTimeout(() => cartBtn.classList.remove('pop'), 460);
+
+      const cardBtn = document.querySelector(btnSelector);
+      if (cardBtn) {
+        cardBtn.classList.add('added');
+        cardBtn.textContent = modeUI().added;
+        setTimeout(() => {
+          cardBtn.classList.remove('added');
+          cardBtn.textContent = cardBtn.dataset.btnId === '99' ? (isDarkMode() ? toolboxButtonNightText : toolboxButtonDayText) : (cardBtn.dataset.btnKey === 'jam-carousel' ? modeUI().addJam : modeUI().addSingle);
+        }, 850);
+      }
+    }
+
+    function addToCart(id) {
+      const product = id === 99
+        ? toolboxMasterItem
+        : singleArchiveItems.find(d => d.id === id);
+      if (!product) return;
+
+      const cartKey = `single-${product.id}`;
+      const existing = cart.find(item => item.cartKey === cartKey);
+      let currentQty = 1;
+      if (existing) {
+        existing.qty += 1;
+        currentQty = existing.qty;
+      } else {
+        cart.push({
+          cartKey,
+          dessertName: product.dessertName,
+          cleanerName: product.cleanerName,
+          price: product.price,
+          qty: 1
+        });
+      }
+
+      lastAddedKey = cartKey;
+      updateCartUI();
+
+      const label = isDarkMode() ? product.cleanerName : product.dessertName;
+      const selector = id === 99 ? '[data-btn-id="99"]' : `[data-btn-key="item-${id}"]`;
+      const origText = id === 99 ? toolboxButtonDayText : modeUI().addSingle;
+      showAddFeedback(label, currentQty, selector, origText);
+    }
+
+    function addJamToCart() {
+      const flavor = selectedJamFlavor;
+      const cartKey = `jam-${flavor}`;
+      const existing = cart.find(item => item.cartKey === cartKey);
+      let currentQty = 1;
+      if (existing) {
+        existing.qty += 1;
+        currentQty = existing.qty;
+      } else {
+        cart.push({
+          cartKey,
+          dessertName: `${MODE_UI_COPY.day.jamCartName}｜${flavor}`,
+          cleanerName: `${MODE_UI_COPY.night.jamCartName}｜${flavor}`,
+          price: 160,
+          qty: 1
+        });
+      }
+
+      lastAddedKey = cartKey;
+      updateCartUI();
+
+      const label = `${modeUI().jamCartName}｜${flavor}`;
+      showAddFeedback(label, currentQty, '[data-btn-key="jam-carousel"]', modeUI().addJam);
+    }
+
+    function changeQty(cartKey, delta) {
+      const item = cart.find(i => i.cartKey === cartKey);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.cartKey !== cartKey);
+        if (lastAddedKey === cartKey) lastAddedKey = null;
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      refreshNightOrderCart();
+      if (document.getElementById("night-order-result")) { document.getElementById("night-order-result").textContent=""; document.getElementById("night-order-download").hidden=true; }
+      const countEl = document.getElementById('cart-count');
+      const itemsEl = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const dark = isDarkMode();
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `NT$ ${totalPrice}`;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<p style="color: var(--text-muted); text-align: center; margin-top: 2rem;">${modeUI().cartEmpty}</p>`;
+        return;
+      }
+
+      itemsEl.innerHTML = cart.map(item => {
+        const name = dark ? item.cleanerName : item.dessertName;
+        return `
+          <div class="cart-item ${item.cartKey === lastAddedKey ? 'just-added' : ''}">
+            <div>
+              <h4 style="font-size:0.94rem;">${name}</h4>
+              <span style="font-size:0.84rem; color:var(--text-muted);">NT$ ${item.price} x ${item.qty}</span>
+            </div>
+            <div class="cart-controls">
+              <button onclick="changeQty('${item.cartKey}', -1)">-</button>
+              <span style="margin: 0 8px;">${item.qty}</span>
+              <button onclick="changeQty('${item.cartKey}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      if (lastAddedKey !== null) {
+        setTimeout(() => {
+          lastAddedKey = null;
+          document.querySelectorAll('.cart-item.just-added').forEach(el => el.classList.remove('just-added'));
+        }, 1200);
+      }
+    }
+
+    function toggleCart() {
+      const sidebar = document.getElementById('cart-sidebar');
+      const overlay = document.getElementById('cart-overlay');
+      const isOpen = sidebar.classList.contains('open');
+      sidebar.classList.toggle('open', !isOpen);
+      overlay.style.display = isOpen ? 'none' : 'block';
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert('您的清單還是空的喔！');
+        return;
+      }
+      if (isDarkMode()) {
+        nightOrderForm.elements.product.value = '購物籃內全部商品';
+        toggleCart();
+        document.getElementById('philosophy').scrollIntoView({behavior:'smooth'});
+        return;
+      }
+      const total = document.getElementById('cart-total').textContent;
+      const msg = isDarkMode()
+        ? `感謝您的預訂！總金額 ${total}，將定位於雇主目的地無聲送達。`
+        : `感謝您的預訂！總金額為 ${total}，我們將為您新鮮裝箱製作。`;
+      alert(msg);
+      cart = [];
+      lastAddedKey = null;
+      updateCartUI();
+      toggleCart();
+    }
+
+
+    function refreshNightOrderCart() {
+      const node = document.getElementById('night-order-cart');
+      if (!node) return;
+      node.textContent = cart.length ? cart.map(i => `${i.dessertName} × ${i.qty} — NT$ ${i.price*i.qty}`).join('\n') + `\n合計 NT$ ${cart.reduce((n,i)=>n+i.price*i.qty,0)}` : '尚未加入商品';
+    }
+    const nightOrderForm = document.getElementById('night-order-form');
+    const nightOrderResult = document.getElementById('night-order-result');
+    const nightOrderDownload = document.getElementById('night-order-download');
+    nightOrderForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = new FormData(nightOrderForm);
+      if (f.get('product') === '購物籃內全部商品' && !cart.length) { nightOrderResult.textContent='請先加入甜點至購物籃。'; nightOrderDownload.hidden=true; return; }
+      const lines = ['DIE-LICIOUS｜甜點委託訂單草稿', '甜點品項：'+f.get('product'), '甜點特徵：'+f.get('features'), '送貨期限：'+(f.get('date')||'待確認'), '口味需求：'+f.get('notes'), '雇主：'+f.get('customer'), '電話：'+f.get('phone'), '電子郵件：'+f.get('email'), '取貨方式：'+f.get('delivery'), '備註：'+f.get('remarks')];
+      if(f.get('product')==='購物籃內全部商品') lines.push(document.getElementById('night-order-cart').textContent);
+      lines.push('狀態：審核中，稍等信箱通知。');
+      nightOrderResult.textContent=lines.join('\n'); nightOrderDownload.hidden=false;
+    });
+    nightOrderForm.addEventListener('reset',()=>{nightOrderResult.textContent='';nightOrderDownload.hidden=true;});
+    nightOrderForm.addEventListener('input',()=>{nightOrderResult.textContent='';nightOrderDownload.hidden=true;});
+    nightOrderDownload.addEventListener('click',()=>{const u=URL.createObjectURL(new Blob([nightOrderResult.textContent],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='dessert-order.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+
+    (function initCreamParallax() {
+      const parallaxElements = document.querySelectorAll('.parallax-item, .wave-layer');
+      let currentScrollY = window.scrollY;
+      let targetScrollY = window.scrollY;
+      let mouseX = 0;
+      let mouseY = 0;
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+
+      window.addEventListener('scroll', () => {
+        targetScrollY = window.scrollY;
+      }, { passive: true });
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 24;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 24;
+      }, { passive: true });
+
+      function animateParallax() {
+        currentScrollY += (targetScrollY - currentScrollY) * 0.085;
+        mouseX += (targetMouseX - mouseX) * 0.06;
+        mouseY += (targetMouseY - mouseY) * 0.06;
+
+        const viewportHeight = window.innerHeight;
+
+        parallaxElements.forEach(el => {
+          const speedY = parseFloat(el.dataset.speedY || 0);
+          const speedX = parseFloat(el.dataset.speedX || 0);
+          const rect = el.getBoundingClientRect();
+          const elementCenter = rect.top + rect.height / 2;
+          const distanceFromCenter = elementCenter - viewportHeight / 2;
+          const isHeroElement = el.closest('.hero-wrapper') !== null;
+          const baseOffset = isHeroElement ? currentScrollY : -distanceFromCenter * 0.45;
+
+          const translateY = baseOffset * speedY;
+          const translateX = baseOffset * speedX;
+          const mouseFactor = el.classList.contains('hero-ribbon-accent') ? 0.6 :
+                              el.classList.contains('cream-swirl-top-left') ? -0.35 : 0;
+
+          const finalX = (translateX + mouseX * mouseFactor).toFixed(2);
+          const finalY = (translateY + mouseY * mouseFactor).toFixed(2);
+
+          el.style.transform = `translate3d(${finalX}px, ${finalY}px, 0)`;
+        });
+
+        requestAnimationFrame(animateParallax);
+      }
+
+      requestAnimationFrame(animateParallax);
+    })();
+
+    (function initSugarDust() {
+      const canvas = document.getElementById('sugar-dust-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = [];
+      const lightColors = [
+        'rgba(255, 255, 255, 0.95)',
+        'rgba(253, 246, 232, 0.9)',
+        'rgba(235, 205, 165, 0.85)'
+      ];
+      const darkColors = [
+        'rgba(255, 255, 255, 0.96)',
+        'rgba(226, 236, 242, 0.9)',
+        'rgba(188, 208, 219, 0.85)'
+      ];
+
+      let lastSpawnTime = 0;
+
+      function spawnSugar(x, y, count = 2, burst = false) {
+        const palette = isDarkMode() ? darkColors : lightColors;
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = burst ? (Math.random() * 2.2 + 0.6) : (Math.random() * 0.8 + 0.15);
+          particles.push({
+            x: x + (Math.random() - 0.5) * 10,
+            y: y + (Math.random() - 0.5) * 10,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed + (burst ? -0.5 : 0.2),
+            size: Math.random() * 2.4 + 1.1,
+            alpha: 1,
+            decay: Math.random() * 0.018 + 0.014,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            isDiamond: Math.random() > 0.45
+          });
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        const now = performance.now();
+        if (now - lastSpawnTime > 22) {
+          spawnSugar(e.clientX + 6, e.clientY + 6, 2, false);
+          lastSpawnTime = now;
+        }
+      }, { passive: true });
+
+      window.addEventListener('mousedown', (e) => {
+        spawnSugar(e.clientX + 6, e.clientY + 6, 10, true);
+      }, { passive: true });
+
+      function renderSugar() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.035;
+          p.vx *= 0.98;
+          p.alpha -= p.decay;
+
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = isDarkMode() ? 'rgba(255, 255, 255, 0.85)' : 'rgba(255, 245, 225, 0.8)';
+          ctx.shadowBlur = 4;
+
+          if (p.isDiamond) {
+            ctx.translate(p.x, p.y);
+            ctx.rotate(Math.PI / 4);
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+
+        requestAnimationFrame(renderSugar);
+      }
+
+      requestAnimationFrame(renderSugar);
+    })();
+
+    updateBrandLogos();
+    renderMenu('all');
+  </script>
+</body>
+</html>
